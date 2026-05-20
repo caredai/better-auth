@@ -381,6 +381,8 @@ export const drizzleAdapter = (db: DB, config: DrizzleAdapterConfig) => {
 									config: adapterOptions!.config,
 									adapter: createCustomAdapter(tx),
 								})(lazyOptions!);
+                                // @ts-ignore
+                                adapter.tx = tx
 								return cb(adapter);
 							})
 					: false,

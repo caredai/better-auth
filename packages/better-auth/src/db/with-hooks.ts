@@ -58,7 +58,8 @@ export function getWithHooks(
 		for (const hook of hooks || []) {
 			const toRun = hook[model]?.create?.after;
 			if (toRun) {
-				await toRun(created as any, context);
+                // @ts-ignore
+				await toRun(created as any, context, trxAdapter);
 			}
 		}
 
